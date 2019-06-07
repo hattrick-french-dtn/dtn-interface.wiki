@@ -1,5 +1,11 @@
 ## Travail avec Github
 
+### Prérequis
+Avoir un ensemble permettant le développement en PHP.
++ un serveur LAMP, WAMP, MAMP ou LEMP, WEMP, MEMP
++ récupérer via une demande aux admins du groupe un dump de la base de données
++ un éditeur texte
+
 ### Cloner le repo et créer un fork
 Pour ajouter une clef SSH, il suffit de suivre les étpes ici : https://help.github.com/en/articles/adding-a-new-ssh-key-to-your-github-account.
 
@@ -15,6 +21,12 @@ git clone NOM_UTILISATEUR git@github.com:NOM_UTILISATEUR/dtn-interface.git
 git remote add NOM_UTILISATEUR git@github.com:NOM_UTILISATEUR/dtn-interface.git
 git remote -v
 git fetch NOM_UTILISATEUR
+```
+
+Le projet utilise des projets référencés en des sous-modules. Il est nécessaire de les récupérer pour exécuter le code sur votre serveur local.
+```sh
+git submodule init
+git submodule update
 ```
 
 Voilà, vous êtes prêt.
