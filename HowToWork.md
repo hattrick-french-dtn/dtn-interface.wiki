@@ -43,7 +43,4 @@ Quelques règles de bon fonctionnement pour les Issues :
 - On référence chaque PR à l'Issue à laquelle elle est liée en commentant #idIssue sous la PR
 - Lorsqu'une Issue est résolue, on la clôture.
 
-## Faire fonctionner la base en local
-
-TODO
 
