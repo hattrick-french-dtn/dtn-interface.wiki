@@ -31,16 +31,25 @@ git submodule update
 
 Voilà, vous êtes prêt.
 
-### Travailler avec les branches
+### Développer en utilisant les branches 
+
 Depuis la branche master, voici comment créer une branche et pousser des modifs :
 ```sh
-git checkout -b Mabranche # Crée une nouvelle branche Mabranche depuis la branche actuelle (placez-vous sur master dans la plupart des cas)
+git checkout master # Vous place sur master (on repart TOUJOURS de master)
+git fetch --all && git pull origin master # Vérifie les nouveautés et les télécharge
+git checkout -b mabranche # Crée une nouvelle branche mabranche depuis la branche actuelle 
 
 * vous faites vos modifs *
 
 git add fichiersmodifiés # Ajoute vos fichiers modifiés pour un commit
-git commit
-git push Nom_Utilisateur mabranche # Pousse mabranche modifiée sur votre fork en ligne
+git commit -m "Message de commit" # Crée un commit avec un message
+```
+
+Un commit = une modification mineure, qu'on peut expliquer en 50 caractères à peine.
+Si vous voulez refaire un commit, reprenez les deux dernières étapes après vos nouvelles modifs, puis :
+
+```sh
+git push -u monfork mabranche # Pousse mabranche sur votre fork en ligne
 ```
 
 Si vous travaillez depuis le site Github, vous pouvez simplement modifier les fichiers depuis votre fork, les enregistrer sur une branche, et vous arrivez au même résultat.
@@ -54,5 +63,68 @@ Quelques règles de bon fonctionnement pour les Issues :
 - Une issue par problème
 - On référence chaque PR à l'Issue à laquelle elle est liée en commentant #idIssue sous la PR
 - Lorsqu'une Issue est résolue, on la clôture.
+
+### Avoir un historique propre avec rebase
+
+Parfois lors d'un développement complexe, vous devez corriger une faute mineure sur l'un de vos commits précédents. C'est simple à faire : 
+
+```sh
+* Vous faites votre correction *
+
+git status # Vous affiche les fichiers modifiés
+git add lefichier && git commit -m "correction mineure !" # Crée un nouveau commit
+git rebase -i HEAD~2 # Vous permet de modifier votre arborescence de commits. Remplacer "pick" par "fixup" sur le commit de correction suffit. Enregistrer et quitter. 
+git push monfork mabranche --force # L'option est nécessaire si vous aviez déjà pushé auparavant.
+```
+
+Autre possibilité, votre branche est larguée par master depuis longtemps et vous voulez la mettre à jour.
+
+```sh
+* depuis la branche en question *
+
+git fetch --all
+git rebase origin/master
+git log # Permet de vérifier que tout est en ordre (q pour quitter)
+git push monfork mabranche --force
+```
+
+### Repartir proprement depuis une branche buguée
+
+Le plus simple reste de la supprimer et de repartir proprement.
+
+```sh
+git checkout master # On se replace sur master
+git fetch --all # On s'assure qu'on est à jour
+git branch -D mabranche # Supprime en local la branche en question. A partir de là, deux options :
+
+* Si je veux récupérer la version en ligne de la branche *
+git checkout -b mabranche monfork/mabranche # Je recrée une branche locale qui correspond à celle de Github
+
+* Si je veux repartir de master *
+git checkout -b mabranche
+```
+
+### Quelques commandes utiles
+
+Je suis bloqué dans un merge ou un rebase 
+```sh
+git merge --abort
+* ou *
+git rebase --abort
+```
+
+Je veux mettre à jour la branche master de mon fork sur Github
+```sh
+git checkout master
+git fetch --all && git pull
+git push monfork master --force
+```
+
+Je veux faire du ménage dans mes branches 
+```sh
+git branch # Affiche toutes les branches locales
+git branch -D mabranche # Supprime en local la branche en question
+git push keseru44 mabranche # Supprime la branche sur Github
+```
 
 
