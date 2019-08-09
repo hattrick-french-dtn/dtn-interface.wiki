@@ -124,7 +124,7 @@ Je veux faire du ménage dans mes branches
 ```sh
 git branch # Affiche toutes les branches locales
 git branch -D mabranche # Supprime en local la branche en question
-git push keseru44 mabranche # Supprime la branche sur Github
+git push keseru44 :mabranche # Supprime la branche sur Github
 ```
 
 
