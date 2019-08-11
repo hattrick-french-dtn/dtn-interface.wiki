@@ -113,11 +113,11 @@ git merge --abort
 git rebase --abort
 ```
 
-Je veux mettre à jour la branche master de mon fork sur Github
+Je veux mettre à jour la branche master de mon fork
 ```sh
-git checkout master
-git fetch --all && git pull
-git push monfork master --force
+git checkout master # Je me place sur la branche
+git fetch --all && git pull # Je la mets à jour
+git push monfork master # Je la mets à jour sur mon fork en ligne (--force si nécessaire)
 ```
 
 Je veux faire du ménage dans mes branches 
