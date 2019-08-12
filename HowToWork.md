@@ -69,12 +69,31 @@ Quelques règles de bon fonctionnement pour les Issues :
 Parfois lors d'un développement complexe, vous devez corriger une faute mineure sur l'un de vos commits précédents. C'est simple à faire : 
 
 ```sh
-* Vous faites votre correction *
+* Vous faites votre correction et la committez*
 
 git status # Vous affiche les fichiers modifiés
 git add lefichier && git commit -m "correction mineure !" # Crée un nouveau commit
 git rebase -i HEAD~2 # Vous permet de modifier votre arborescence de commits. Remplacer "pick" par "fixup" sur le commit de correction suffit. Enregistrer et quitter. 
 git push monfork mabranche --force # L'option est nécessaire si vous aviez déjà pushé auparavant.
+```
+
+Parfois, vous voudrez insérer une correction sur un ancien commit et pas nécessairement sur le dernier. Voici comment faire : 
+
+```sh
+* Vous faites votre correction et la committez *
+
+git rebase -i HEAD~3 # Vous remontez 3 commits en aval, ce qui vous affiche ceci :
+- pick 121212 Traduction en burgonde
+- pick 457878 Traduction en entique
+- pick 363636 Correction sur ma traduction burgonde
+
+# Vous avez simplement a déplacer le commit et le passer en fixup : 
+
+- pick 121212 Traduction en burgonde
+- fixup 363636
+- pick 457878 Traduction en entique
+
+# Enregistrer et quitter.
 ```
 
 Autre possibilité, votre branche est larguée par master depuis longtemps et vous voulez la mettre à jour.
@@ -127,4 +146,22 @@ git branch -D mabranche # Supprime en local la branche en question
 git push keseru44 :mabranche # Supprime la branche sur Github
 ```
 
+Je veux modifier un message de commit
+```sh
+# Si c'est le dernier commit : 
+git commit --amend # Réouvre l'éditeur de message, modifier et enregistrer
+
+# Sinon : 
+git rebase -i HEAD~3 # Pour remonter à 3 commits. Cela affiche : 
+- pick 252525 mESSAGE RAT2
+- pick 747474 Commit sympa
+- pick 565656 Pouët coin coin
+
+# A remplacer par : 
+- reword 252525 mESSAGE RAT2
+- pick 747474 Commit sympa
+- pick 565656 Pouët coin coin
+
+# Enregistrer et quitter. Votre éditeur est automatiquement réouvert et vous pouvez modifier le message puis sauver.
+```
 
