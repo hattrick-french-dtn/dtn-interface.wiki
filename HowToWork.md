@@ -82,7 +82,7 @@ Parfois, vous voudrez insérer une correction sur un ancien commit et pas néces
 ```sh
 * Vous faites votre correction et la committez *
 
-git rebase -i HEAD~3 # Vous remontez 3 commits en aval, ce qui vous affiche ceci :
+git rebase -i HEAD~3 # Vous remontez 3 commits en amont, ce qui vous affiche ceci :
 - pick 121212 Traduction en burgonde
 - pick 457878 Traduction en entique
 - pick 363636 Correction sur ma traduction burgonde
